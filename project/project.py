@@ -34,7 +34,7 @@ def match_template(image, template):
     res = cv2.matchTemplate(image, template, cv2.TM_CCOEFF_NORMED)
     return np.max(res)
 
-image = cv2.imread('./goruntuler/defne.png')
+image = cv2.imread('./goruntuler/defne_correct.png')
 gray_image = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
 
 # Gaussian Blur
@@ -62,11 +62,11 @@ char_range = [str(i) for i in range(10)] + [chr(j) for j in range(65, 91)] + [ch
 templates = {}
 for char in char_range:
     if 'A' <= char <= 'Z':
-        templates[char] = cv2.imread(f'./goruntuler/templates/uppercase/{char}.jpg', 0)
+        templates[char] = cv2.imread(f'./goruntuler/templates/roboto/uppercase/{char}.jpg', 0)
     elif 'a' <= char <= 'z':
-        templates[char] = cv2.imread(f'./goruntuler/templates/lowercase/{char}.jpg', 0)
+        templates[char] = cv2.imread(f'./goruntuler/templates/roboto/lowercase/{char}.jpg', 0)
     elif 0 <= int(char) <= 9:
-        templates[char] = cv2.imread(f'./goruntuler/templates/numbers/{char}.jpg', 0)
+        templates[char] = cv2.imread(f'./goruntuler/templates/roboto/numbers/{char}.jpg', 0)
 
 for contour in contours:
     x, y, w, h = cv2.boundingRect(contour)

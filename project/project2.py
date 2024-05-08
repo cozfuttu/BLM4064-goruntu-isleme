@@ -7,7 +7,7 @@ def match_template(image, template):
     res = cv2.matchTemplate(image, template, cv2.TM_CCOEFF_NORMED)
     return np.max(res)
 
-image = cv2.imread('./goruntuler/CAN_rosarivo.png')
+image = cv2.imread('./goruntuler/amed.jpeg')
 gray_image = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
 blurred_image = cv2.GaussianBlur(gray_image, (5, 5), 0)
 _, thresh_image = cv2.threshold(blurred_image, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
