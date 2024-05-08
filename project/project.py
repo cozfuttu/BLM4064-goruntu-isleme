@@ -65,7 +65,7 @@ for char in char_range:
         templates[char] = cv2.imread(f'./goruntuler/templates/uppercase/{char}.jpg', 0)
     elif 'a' <= char <= 'z':
         templates[char] = cv2.imread(f'./goruntuler/templates/lowercase/{char}.jpg', 0)
-    elif 0 <= char <= 9:
+    elif 0 <= int(char) <= 9:
         templates[char] = cv2.imread(f'./goruntuler/templates/numbers/{char}.jpg', 0)
 
 for contour in contours:
